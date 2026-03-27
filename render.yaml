@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: elder-health-backend
+    env: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGO_URI
+        value: mongodb+srv://krishna:krishna123@cluster0.6zcb57k.mongodb.net/elder-health
+      - key: JWT_SECRET
+        value: elderhealth123
+      - key: NODE_VERSION
+        value: 18.x
+      - key: CLIENT_URL
+        value: https://elder-health-frontend.onrender.com
+
+  - type: web
+    name: elder-health-frontend
+    env: static
+    rootDir: client
+    buildCommand: npm run build
+    publishDir: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://elder-health-backend.onrender.com
