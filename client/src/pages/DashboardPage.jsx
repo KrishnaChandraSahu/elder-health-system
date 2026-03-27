@@ -136,10 +136,7 @@ const DashboardPage = () => {
 
   useEffect(() => {
     // Socket.io listens on the backend origin (no `/api` prefix).
-    const socketUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000")
-      .toString()
-      .replace(/\/+$/, "")
-      .replace(/\/api$/, "");
+    const socketUrl = "https://elder-health-system.onrender.com";
     const socket = io(socketUrl);
 
     socket.on("newHealthData", (data) => {

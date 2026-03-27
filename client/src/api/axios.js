@@ -2,9 +2,7 @@ import axios from "axios";
 
 // `VITE_API_URL` is expected to be the backend origin (e.g. `http://localhost:5000`).
 // The Express API is mounted under `/api`, so we append it for axios calls only.
-const apiOrigin = (import.meta.env.VITE_API_URL || "http://localhost:5000")
-  .toString()
-  .replace(/\/+$/, "");
+const apiOrigin = "https://elder-health-system.onrender.com";
 
 const apiBaseURL = apiOrigin.endsWith("/api")
   ? apiOrigin

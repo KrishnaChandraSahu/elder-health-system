@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon src/index.js",
-    "start": "node src/index.js",
+    "start": "node server.js",
     "seed": "node src/seed.js",
     "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest"
   },
