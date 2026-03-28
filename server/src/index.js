@@ -14,28 +14,35 @@ connectDB();
 const app = express();
 const server = http.createServer(app);
 
-const defaultClientOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
+// ✅ ADD YOUR RENDER FRONTEND URL HERE
+const defaultClientOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://elder-health-ui.onrender.com" // 🔥 IMPORTANT FIX
+];
+
 const configuredClientOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
+
 const allowedOrigins = configuredClientOrigins.length
   ? configuredClientOrigins
   : defaultClientOrigins;
 
+// ✅ Improved CORS handler
 const corsOriginHandler = (origin, callback) => {
-  // Allow non-browser clients and server-to-server requests without Origin header.
-  if (!origin) {
-    callback(null, true);
-    return;
-  }
+  if (!origin) return callback(null, true);
+
   if (allowedOrigins.includes(origin)) {
-    callback(null, true);
-    return;
+    return callback(null, true);
   }
-  callback(new Error(`CORS blocked for origin: ${origin}`));
+
+  console.log("❌ Blocked by CORS:", origin);
+  return callback(new Error(`CORS blocked for origin: ${origin}`));
 };
 
+// ✅ Socket.io CORS
 const io = new Server(server, {
   cors: {
     origin: allowedOrigins,
@@ -44,15 +51,17 @@ const io = new Server(server, {
   },
 });
 
+// ✅ Express CORS (MAIN FIX)
 app.use(
   cors({
     origin: corsOriginHandler,
     credentials: true,
-  }),
+  })
 );
 
 app.use(express.json());
 
+// ✅ Rate limiters
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: Number(process.env.AUTH_RATE_LIMIT_MAX || 300),
@@ -78,19 +87,23 @@ app.use("/api", apiLimiter);
 app.use("/auth", authLimiter);
 app.use("/api/auth", authLimiter);
 
+// ✅ Attach socket to request
 app.use((req, res, next) => {
   req.io = io;
   next();
 });
 
+// ✅ Test route
 app.get("/", (_req, res) => {
   res.json({ message: "Elder Health Monitoring API is running." });
 });
 
+// ✅ Routes
 app.use("/auth", authRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api", apiRoutes);
 
+// ✅ Error handler
 app.use((err, _req, res, _next) => {
   console.error(err.stack);
   res.status(err.status || 500).json({
