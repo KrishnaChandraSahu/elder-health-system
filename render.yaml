@@ -7,9 +7,9 @@ services:
     startCommand: node server.js
     envVars:
       - key: MONGO_URI
-        value: mongodb+srv://krishna:krishna123@cluster0.6zcb57k.mongodb.net/elder-health
+        value: # YOUR_MONGODB_ATLAS_URI_HERE
       - key: JWT_SECRET
-        value: elderhealth123
+        value: # ANY_RANDOM_LONG_STRING_HERE
       - key: NODE_VERSION
         value: 18.x
       - key: CLIENT_URL
